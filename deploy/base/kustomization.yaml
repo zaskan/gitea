@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: gitea
+
+resources:
+  - namespace.yaml
+  - gitea-serviceaccount.yaml
+  - postgres-secret.yaml
+  - postgres-pvc.yaml
+  - postgres-deployment.yaml
+  - postgres-service.yaml
+  - gitea-pvc.yaml
+  - gitea-configmap.yaml
+  - gitea-secret.yaml
+  - gitea-deployment.yaml
+  - gitea-service.yaml
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+configMapGenerator:
+  - name: gitea-host-config
+    envs:
+      - config/host.env
+  - name: gitea-cert-config
+    envs:
+      - config/cert.env
